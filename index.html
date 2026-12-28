@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101510">
+  <title>ASHEN OATH — Tactics of the Hollow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ashen Oath home"><span class="brand-mark">✣</span><span>ASHEN <i>OATH</i></span></a>
+      <div class="campaign"><span class="campaign-label">EXPEDITION</span><span id="floor-label">THE SUNKEN ARCHIVE <b>·</b> DEPTH 01</span></div>
+      <div class="top-right"><span class="run-state"><span class="live-dot"></span><span id="phase-label">YOUR PHASE</span></span><button class="icon-btn" id="help-button" aria-label="How to play">?</button></div>
+    </header>
+
+    <section class="game-layout">
+      <div class="board-column">
+        <div class="battle-head">
+          <div><div class="eyebrow" id="battle-kicker">TACTICAL ENCOUNTER 01</div><h1 id="battle-title">The Dustbound</h1></div>
+          <div class="round-pill"><span class="round-sigil">◷</span> ROUND <b id="round-number">01</b></div>
+        </div>
+        <div class="battlefield-frame">
+          <div class="board-legend"><span><i class="legend-dot ally"></i>OATHBOUND</span><span><i class="legend-dot foe"></i>HOLLOWED</span></div>
+          <canvas id="battlefield" aria-label="Isometric tactical battlefield"></canvas>
+          <div class="canvas-hint" id="canvas-hint">Select a unit to issue orders</div>
+          <div class="toast" id="toast" aria-live="polite"></div>
+        </div>
+        <div class="turnbar"><div class="turn-copy"><span class="turn-icon">✦</span><div><b id="turn-title">Your turn</b><small id="turn-subtitle">Move, then strike. Every action matters.</small></div></div><button class="end-turn" id="end-turn"><span>END ROUND</span><span class="arrow">↗</span></button></div>
+      </div>
+
+      <aside class="command-panel">
+        <div class="panel-title"><span>FIELD ORDERS</span><span class="panel-index">01 / 03</span></div>
+        <div class="roster" id="roster"></div>
+        <section class="unit-detail" id="unit-detail"></section>
+        <section class="orders-section">
+          <div class="section-heading"><span>COMMAND</span><span class="command-note" id="command-note">SELECT A UNIT</span></div>
+          <div class="action-grid" id="actions"></div>
+          <div class="action-help" id="action-help">Choose a unit to see available orders.</div>
+        </section>
+        <section class="battle-log-section">
+          <div class="section-heading"><span>FIELD REPORT</span><span class="report-live"><i></i> LIVE</span></div>
+          <div class="battle-log" id="battle-log" aria-live="polite"></div>
+        </section>
+        <footer class="panel-footer"><span>ASHEN OATH <b>—</b> FIELD MANUAL 01</span><span>V 1.0</span></footer>
+      </aside>
+    </section>
+    <footer class="site-footer"><span>AN EXPEDITION INTO THE HOLLOW</span><span>TACTICS · TREASURE · SURVIVE</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-ornament">✣</div><p class="eyebrow" id="modal-kicker">A TACTICAL ROGUELIKE</p><h2 id="modal-title">The Hollow<br><i>is waiting.</i></h2><p class="modal-copy" id="modal-copy">Lead your oathbound into the sunken archive. Claim the relics below — or become another name lost in the dust.</p>
+      <div class="modal-rule"></div><div class="modal-controls"><div><span class="keycap">CLICK</span><span>select & command</span></div><div><span class="keycap">WASD</span><span>not required</span></div></div>
+      <button class="primary-button" id="modal-cta">DESCEND INTO THE HOLLOW <span>↗</span></button>
+      <button class="text-button" id="modal-secondary" hidden>RETURN TO THE FIELD</button>
+    </section>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
